@@ -1,0 +1,7 @@
+order_id;customer_id;product;quantity;amount
+1001;1;Laptop;1;2400
+1002;2;Phone;2
+1003;3;Headphones;1;150
+;;;;
+1004;5;Keyboard;3;210
+1005;6;Monitor;1;780;extra

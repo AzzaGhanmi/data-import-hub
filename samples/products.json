@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Laptop", "category": "Computers", "price": 2400.0, "in_stock": true },
+  { "id": 2, "name": "Phone", "category": "Mobile", "price": 1200.0, "in_stock": true },
+  { "id": 3, "name": "Headphones", "category": "Audio", "price": 150.0, "in_stock": false },
+  { "id": 4, "name": "Keyboard", "category": "Accessories", "price": 70.0, "in_stock": true },
+  { "id": 5, "name": "Monitor", "category": "Computers", "price": 780.0, "in_stock": true }
+]

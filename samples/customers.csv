@@ -1,0 +1,9 @@
+id,first_name,last_name,email,city,country
+1,Amine,Ben Salah,amine.bensalah@example.com,Tunis,Tunisia
+2,Sarra,Trabelsi,sarra.trabelsi@example.com,Sfax,Tunisia
+3,Youssef,Gharbi,youssef.gharbi@example.com,Sousse,Tunisia
+4,Lina,Mansour,lina.mansour@example.com,"Paris, 11e",France
+5,Karim,Jaziri,karim.jaziri@example.com,Bizerte,Tunisia
+6,Nour,Haddad,nour.haddad@example.com,Nabeul,Tunisia
+7,Omar,Khelifi,omar.khelifi@example.com,Monastir,Tunisia
+8,Emma,Durand,emma.durand@example.com,Lyon,France
