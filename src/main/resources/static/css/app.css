@@ -1,0 +1,23 @@
+body {
+    background-color: #f6f7f9;
+}
+
+.stat-card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+code {
+    white-space: pre-wrap;
+    word-break: break-all;
+}

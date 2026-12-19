@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Datasets')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('datasets')}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Datasets</h1>
+        <a class="btn btn-primary" th:href="@{/datasets/new}">New dataset</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <p th:if="${#lists.isEmpty(datasets)}" class="text-muted">No dataset yet.</p>
+
+    <table th:unless="${#lists.isEmpty(datasets)}" class="table table-striped align-middle">
+        <thead>
+        <tr><th>#</th><th>Name</th><th>Description</th><th>Import jobs</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+        <!-- th:each with the iteration status variable (iterStat) -->
+        <tr th:each="dataset, iterStat : ${datasets}">
+            <td th:text="${iterStat.count}">1</td>
+            <td>
+                <a th:href="@{/datasets/{id}(id=${dataset.id})}" th:text="${dataset.name}">name</a>
+                <span th:if="${iterStat.first}" class="badge text-bg-primary ms-1">Newest</span>
+            </td>
+            <td th:text="${dataset.description} ?: '—'">description</td>
+            <td th:text="${#lists.size(dataset.jobs)}">0</td>
+            <td th:text="${#temporals.format(dataset.createdAt, 'dd/MM/yyyy HH:mm')}">date</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

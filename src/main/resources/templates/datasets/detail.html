@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head(${dataset.name})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('datasets')}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${dataset.name}">Dataset</h1>
+            <p class="text-muted mb-0" th:text="${dataset.description} ?: 'No description'">description</p>
+        </div>
+        <form th:action="@{/datasets/{id}/delete(id=${dataset.id})}" method="post"
+              onsubmit="return confirm('Delete this dataset and all its imports?');">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Delete dataset</button>
+        </form>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h6">Import files</h2>
+            <p class="small text-muted mb-2">
+                CSV (header on the first line, ',' or ';' separator) or JSON (array of objects).
+                Several files can be selected: each one is imported on its own virtual thread.
+            </p>
+            <form th:action="@{/datasets/{id}/upload(id=${dataset.id})}" method="post"
+                  enctype="multipart/form-data" class="d-flex gap-2">
+                <input type="file" name="files" class="form-control" accept=".csv,.json" multiple required>
+                <button type="submit" class="btn btn-primary">Import</button>
+            </form>
+        </div>
+    </div>
+
+    <h2 class="h5">Import jobs</h2>
+    <p th:if="${#lists.isEmpty(jobs)}" class="text-muted">No import yet for this dataset.</p>
+
+    <table th:unless="${#lists.isEmpty(jobs)}" class="table table-hover align-middle">
+        <thead>
+        <tr><th>File</th><th>Format</th><th>Status</th><th>Valid</th><th>Rejected</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="job : ${jobs}">
+            <td><a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.fileName}">file.csv</a></td>
+            <td th:text="${job.format}">CSV</td>
+            <td><span th:replace="~{fragments/layout :: statusBadge(${job.status})}"></span></td>
+            <td th:text="${job.validRows}">0</td>
+            <td th:text="${job.rejectedRows}">0</td>
+            <td th:text="${#temporals.format(job.createdAt, 'dd/MM/yyyy HH:mm:ss')}">date</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<!-- Reload the page while imports are still running -->
+<script th:if="${hasActiveJobs}">setTimeout(() => location.reload(), 2000);</script>
+</body>
+</html>

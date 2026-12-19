@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Import job')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('jobs')}"></nav>
+
+<main class="container py-4">
+    <a th:href="@{/datasets/{id}(id=${job.dataset.id})}" class="small">
+        &larr; <span th:text="${job.dataset.name}">dataset</span>
+    </a>
+    <h1 class="h3 mt-2 mb-3">
+        <span th:text="${job.fileName}">file.csv</span>
+        <span th:replace="~{fragments/layout :: statusBadge(${job.status})}"></span>
+    </h1>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <table class="table table-sm">
+                <tr><th>Format</th><td th:text="${job.format}">CSV</td></tr>
+                <tr><th>Total rows</th><td th:text="${job.totalRows}">0</td></tr>
+                <tr><th>Valid rows</th><td th:text="${job.validRows}">0</td></tr>
+                <tr><th>Rejected rows</th><td th:text="${job.rejectedRows}">0</td></tr>
+                <tr><th>Created</th><td th:text="${#temporals.format(job.createdAt, 'dd/MM/yyyy HH:mm:ss')}">date</td></tr>
+                <tr th:if="${job.durationMillis != null}">
+                    <th>Duration</th><td th:text="${job.durationMillis} + ' ms'">0 ms</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div th:if="${job.errorMessage}" class="alert"
+         th:classappend="${job.status.name() == 'FAILED'} ? 'alert-danger' : 'alert-warning'">
+        <strong>First error:</strong> <span th:text="${job.errorMessage}">message</span>
+    </div>
+
+    <h2 class="h5">Preview <span class="text-muted small">(first 50 imported rows)</span></h2>
+    <p th:if="${#lists.isEmpty(rows)}" class="text-muted">No imported row.</p>
+
+    <table th:unless="${#lists.isEmpty(rows)}" class="table table-sm table-bordered">
+        <thead><tr><th style="width: 90px">Line</th><th>Content (JSON)</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.rowNumber}">2</td>
+            <td><code th:text="${row.content}">{}</code></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:if="${job.status.active}">setTimeout(() => location.reload(), 2000);</script>
+</body>
+</html>
